@@ -7,7 +7,7 @@ name = "chimera-intelligence"
 version = "0.1.0"
 description = "Chimera V1: intelligence foundation for authorized bug bounty programs."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 authors = [{ name = "Chimera" }]
 dependencies = [
   "fastapi>=0.115,<1.0",

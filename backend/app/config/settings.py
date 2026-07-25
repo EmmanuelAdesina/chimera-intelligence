@@ -19,7 +19,7 @@ class Settings(BaseSettings):
 
     environment: Literal["development", "test", "staging", "production"] = "development"
     debug: bool = False
-    database_url: PostgresDsn = "postgresql+asyncpg://chimera:chimera@localhost:5432/chimera"
+    database_url: str = "postgresql+asyncpg://chimera:chimera@localhost:5432/chimera"
     redis_url: RedisDsn = "redis://localhost:6379/0"
     log_level: str = "INFO"
     celery_task_always_eager: bool = False
