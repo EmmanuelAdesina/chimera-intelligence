@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Chimera V1 — Opportunity Intelligence Engine</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #0b0f19; color: #f3f4f6; }
+        .card-bg { background-color: #111827; border: 1px solid #1f2937; }
+        .badge-h1 { background-color: #7c2d12; color: #ffedd5; }
+        .badge-bugcrowd { background-color: #1e3a8a; color: #dbeafe; }
+        .badge-intigriti { background-color: #065f46; color: #d1fae5; }
+        .badge-yeswehack { background-color: #581c87; color: #f3e8ff; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navbar -->
+    <nav class="card-bg border-b border-gray-800 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-dragon text-green-400 text-2xl"></i>
+            <span class="text-xl font-bold tracking-wider text-white">PROJECT CHIMERA <span class="text-green-400 text-sm font-mono">V1</span></span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <button onclick="triggerCollection()" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded text-sm font-semibold transition flex items-center space-x-2">
+                <i class="fa-solid fa-sync"></i><span>Run Collectors</span>
+            </button>
+            <span class="text-xs font-mono bg-gray-800 text-green-400 px-3 py-1 rounded-full border border-gray-700">Intelligence Engine Active</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="card-bg rounded-lg p-6">
+                <div class="text-gray-400 text-sm font-medium">Monitored Programs</div>
+                <div id="stat-programs" class="text-3xl font-bold text-white mt-2">0</div>
+            </div>
+            <div class="card-bg rounded-lg p-6">
+                <div class="text-gray-400 text-sm font-medium">Normalized Assets</div>
+                <div id="stat-scopes" class="text-3xl font-bold text-green-400 mt-2">0</div>
+            </div>
+            <div class="card-bg rounded-lg p-6">
+                <div class="text-gray-400 text-sm font-medium">Active Portfolio</div>
+                <div id="stat-active" class="text-3xl font-bold text-blue-400 mt-2">0</div>
+            </div>
+            <div class="card-bg rounded-lg p-6">
+                <div class="text-gray-400 text-sm font-medium">Watchlist Targets</div>
+                <div id="stat-watchlist" class="text-3xl font-bold text-purple-400 mt-2">0</div>
+            </div>
+        </div>
+
+        <!-- Highest Value Research Targets Today -->
+        <div class="card-bg rounded-lg p-6 mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-crosshairs text-green-400"></i>
+                        <span>Highest-Value Research Targets Today</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm mt-1">Recommended by Chimera Opportunity Ranking Engine based on reward, scope size, and tech stack.</p>
+                </div>
+            </div>
+            <div id="recommendations-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically -->
+                <div class="text-gray-500 italic text-sm">Loading intelligence recommendations... Click 'Run Collectors' if no data is present.</div>
+            </div>
+        </div>
+
+        <!-- All Monitored Programs & Portfolio -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Programs List -->
+            <div class="card-bg rounded-lg p-6">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-blue-400"></i>
+                    <span>Bug Bounty Ecosystem Programs</span>
+                </h3>
+                <div id="programs-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Portfolio & Watchlist Manager -->
+            <div class="card-bg rounded-lg p-6">
+                <h3 class="text-lg font-bold text-white mb-4 flex items-center space-x-2">
+                    <i class="fa-solid fa-briefcase text-purple-400"></i>
+                    <span>Active Portfolio & Watchlist</span>
+                </h3>
+                <div id="portfolio-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function fetchDashboard() {
+            try {
+                const res = await fetch('/api/v1/dashboard/summary');
+                const data = await res.json();
+                document.getElementById('stat-programs').innerText = data.total_programs;
+                document.getElementById('stat-scopes').innerText = data.total_scopes;
+                document.getElementById('stat-active').innerText = data.active_portfolio_count;
+                document.getElementById('stat-watchlist').innerText = data.watchlist_count;
+
+                const recRes = await fetch('/api/v1/ranking/recommendations');
+                const recs = await recRes.json();
+                renderRecommendations(recs);
+
+                const progRes = await fetch('/api/v1/programs/');
+                const progs = await progRes.json();
+                renderPrograms(progs);
+
+                const portRes = await fetch('/api/v1/portfolio/');
+                const port = await portRes.json();
+                renderPortfolio(port);
+            } catch (err) {
+                console.error("Dashboard fetch error:", err);
+            }
+        }
+
+        function renderRecommendations(recs) {
+            const container = document.getElementById('recommendations-container');
+            if (!recs.length) {
+                container.innerHTML = `<div class="text-gray-500 italic text-sm">No scored targets available. Click 'Run Collectors' to ingest bounty programs.</div>`;
+                return;
+            }
+            container.innerHTML = recs.map(r => `
+                <div class="bg-gray-800 border border-gray-700 rounded-lg p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="font-bold text-white text-lg">${r.program}</span>
+                            <span class="bg-green-900 text-green-300 px-2.5 py-1 rounded font-mono text-sm font-bold">${r.score}/100</span>
+                        </div>
+                        <div class="text-xs font-mono text-gray-400 mb-3 uppercase tracking-wider">${r.platform} • Max Bounty: $${r.reward_max.toLocaleString()}</div>
+                        <div class="space-y-1 mb-4">
+                            ${r.reasons.map(rs => `<div class="text-xs text-gray-300 flex items-center space-x-1.5"><i class="fa-solid fa-check text-green-400 text-[10px]"></i><span>${rs}</span></div>`).join('')}
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="addToPortfolio(${r.program_id}, 'active_programs', ${r.score})" class="flex-1 bg-blue-600 hover:bg-blue-500 text-white text-xs py-2 rounded font-semibold transition">Add to Active</button>
+                        <button onclick="addToPortfolio(${r.program_id}, 'watchlist', ${r.score})" class="bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs px-3 py-2 rounded font-semibold transition"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPrograms(progs) {
+            const container = document.getElementById('programs-list');
+            if (!progs.length) {
+                container.innerHTML = `<div class="text-gray-500 italic text-sm">No programs collected yet.</div>`;
+                return;
+            }
+            container.innerHTML = progs.map(p => `
+                <div class="bg-gray-800 border border-gray-700 p-3 rounded flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-semibold text-white">${p.name}</span>
+                        <div class="text-xs text-gray-400 font-mono mt-0.5">${p.platform} • $${p.reward_min.toLocaleString()} - $${p.reward_max.toLocaleString()}</div>
+                    </div>
+                    <span class="text-xs font-mono bg-gray-900 text-green-400 px-2 py-1 rounded">${p.status}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderPortfolio(port) {
+            const container = document.getElementById('portfolio-list');
+            const items = [...port.active_programs, ...port.watchlist];
+            if (!items.length) {
+                container.innerHTML = `<div class="text-gray-500 italic text-sm">Portfolio is empty. Add recommended programs above.</div>`;
+                return;
+            }
+            container.innerHTML = items.map(i => `
+                <div class="bg-gray-800 border border-gray-700 p-3 rounded flex justify-between items-center text-sm">
+                    <div>
+                        <span class="font-semibold text-white">${i.name}</span>
+                        <div class="text-xs text-gray-400 font-mono mt-0.5">Priority: ${i.priority} • Max: $${i.reward_max.toLocaleString()}</div>
+                    </div>
+                    <span class="text-xs font-mono ${i.status === 'active_programs' ? 'bg-blue-900 text-blue-300' : 'bg-purple-900 text-purple-300'} px-2 py-1 rounded">${i.status}</span>
+                </div>
+            `).join('');
+        }
+
+        async function triggerCollection() {
+            const btn = event.target;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Collecting...</span>`;
+            try {
+                const res = await fetch('/api/v1/programs/collect', { method: 'POST' });
+                const data = await res.json();
+                alert(`Collection complete! Ingested ${data.collected} programs (${data.new_saved} new saved).`);
+                fetchDashboard();
+            } catch (err) {
+                alert('Collection failed: ' + err);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-sync"></i><span>Run Collectors</span>`;
+            }
+        }
+
+        // Initial load
+        fetchDashboard();
+    </script>
+</body>
+</html>
