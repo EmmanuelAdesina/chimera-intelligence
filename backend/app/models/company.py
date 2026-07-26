@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Company Intelligence model."""
 
 from sqlalchemy import Column, ForeignKey, Integer, String, JSON
@@ -21,3 +22,9 @@ class CompanyIntelligence(Base):
     report_preferences = Column(JSON, default=dict)
 
     program = relationship("Program", back_populates="company")
+=======
+"""Company ORM model.
+
+Not yet implemented — lands in Milestone 3 (Intelligence), when Company Intelligence needs persistent storage.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

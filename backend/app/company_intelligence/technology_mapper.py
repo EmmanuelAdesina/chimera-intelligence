@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Technology mapper for target companies."""
 
 from typing import List
@@ -29,3 +30,9 @@ class TechnologyMapper:
                 categorized["frameworks"].append(t)
 
         return categorized
+=======
+"""Maps detected technologies to company profiles.
+
+Not yet implemented — lands in Milestone 3 (Intelligence).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

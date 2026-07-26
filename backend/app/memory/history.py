@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Historical intelligence manager."""
 
 from datetime import datetime
@@ -39,3 +40,9 @@ class HistoryManager:
         await session.commit()
         await session.refresh(entry)
         return entry
+=======
+"""Historical change log queries and storage.
+
+Not yet implemented — lands in Milestone 3 (Intelligence).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """HackerOne program collector."""
 
 from typing import Any, Dict, List
@@ -99,3 +100,9 @@ class HackerOneCollector(Collector):
             "company": raw_data.get("company", {}),
             "automation_policy": raw_data.get("automation_policy", {"tier": "B", "allowed_testing": "Standard", "requires_human_review": True}),
         }
+=======
+"""HackerOne collector.
+
+Not yet implemented — lands in Milestone 2 (Collectors) — the first real collector implementation.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

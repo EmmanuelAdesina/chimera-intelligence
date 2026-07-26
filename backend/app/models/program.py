@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Program model."""
 
 from datetime import datetime
@@ -28,3 +29,9 @@ class Program(Base):
     ranking = relationship("Ranking", back_populates="program", uselist=False, cascade="all, delete-orphan")
     portfolio_entries = relationship("PortfolioEntry", back_populates="program", cascade="all, delete-orphan")
     snapshots = relationship("ProgramSnapshot", back_populates="program", cascade="all, delete-orphan")
+=======
+"""Program ORM model, including the automation_policy fields every downstream module reads.
+
+Not yet implemented — lands in Milestone 2 (Collectors), alongside the HackerOne collector that first populates it.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

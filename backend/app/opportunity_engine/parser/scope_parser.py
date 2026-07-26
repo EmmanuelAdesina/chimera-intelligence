@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Scope Intelligence Parser Engine."""
 
 from typing import Any, Dict, List, Union
@@ -56,3 +57,9 @@ class ScopeParser:
     def to_internal_representation(cls, raw_scopes: List[Union[str, Dict[str, Any]]]) -> List[Dict[str, Any]]:
         """Alias for parse_scope_items."""
         return cls.parse_scope_items(raw_scopes)
+=======
+"""Normalizes platform-specific scope text into the internal asset schema.
+
+Not yet implemented — lands in Milestone 2 (Collectors).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

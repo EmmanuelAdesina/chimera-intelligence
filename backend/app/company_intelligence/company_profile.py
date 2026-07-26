@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Company Profile intelligence module."""
 
 from typing import Any, Dict
@@ -17,3 +18,9 @@ class CompanyProfileManager:
             "security_contact": company_data.get("security_contact"),
             "report_preferences": company_data.get("report_preferences", {}),
         }
+=======
+"""Structured company intelligence profile builder.
+
+Not yet implemented — lands in Milestone 3 (Intelligence).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Program Change Detection engine."""
 
 from typing import Any, Dict, List
@@ -28,3 +29,9 @@ class ChangeDetector:
             logger.info("asset_removed", asset_type=asset_type, value=value)
 
         return changes
+=======
+"""Program change detection (new/removed assets, reward and policy changes, full history).
+
+Not yet implemented — lands in Milestone 3 (Intelligence).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Report context builder for future Chimera reporting."""
 
 from typing import Any, Dict
@@ -16,3 +17,9 @@ class ReportContextBuilder:
             "preferred_language": preferences.get("preferred_language", "en"),
             "context_ready": True,
         }
+=======
+"""Assembles company context for future report generation.
+
+Not yet implemented — lands in Milestone 3 (Intelligence).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

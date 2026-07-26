@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Ranking and Opportunity Score model."""
 
 from datetime import datetime
@@ -20,3 +21,9 @@ class Ranking(Base):
     calculated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     program = relationship("Program", back_populates="ranking")
+=======
+"""Opportunity score ORM model.
+
+Not yet implemented — lands in Milestone 4 (Leverage).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

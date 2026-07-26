@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 services:
   api:
     build:
@@ -43,10 +44,29 @@ services:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U chimera -d chimera"]
+=======
+name: chimera
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chimera}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chimera}
+      POSTGRES_DB: ${POSTGRES_DB:-chimera}
+    ports:
+      - "5432:5432"
+    volumes:
+      - chimera_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chimera}"]
+>>>>>>> 7eee1ec (feat: updated all codebase)
       interval: 5s
       timeout: 5s
       retries: 10
 
+<<<<<<< HEAD
   redis:
     image: redis:7-alpine
     ports:
@@ -62,3 +82,30 @@ services:
 volumes:
   postgres_data:
   redis_data:
+=======
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        INSTALL_DEV: "true"
+    restart: unless-stopped
+    env_file:
+      - backend/.env
+    environment:
+      POSTGRES_HOST: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # redis + worker services are added in Milestone 5 (Automation),
+  # once Celery tasks and the scheduler actually exist.
+
+volumes:
+  chimera_postgres_data:
+>>>>>>> 7eee1ec (feat: updated all codebase)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Base collector plugin architecture."""
 
 from abc import ABC, abstractmethod
@@ -18,3 +19,9 @@ class Collector(ABC):
     def normalize(self, raw_data: Dict[str, Any]) -> Dict[str, Any]:
         """Convert platform-specific raw data into Chimera's unified format."""
         pass
+=======
+"""BaseCollector — the interface every platform collector implements (collect + normalize).
+
+Not yet implemented — lands in Milestone 2 (Collectors).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

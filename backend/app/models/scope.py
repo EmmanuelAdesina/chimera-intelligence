@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Scope model for normalized target assets."""
 
 from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
@@ -18,3 +19,9 @@ class Scope(Base):
     in_scope = Column(Boolean, default=True, index=True)
 
     program = relationship("Program", back_populates="scopes")
+=======
+"""Scope ORM model (normalized asset records: domains, wildcards, mobile apps, APIs, CIDRs, exclusions, ...).
+
+Not yet implemented — lands in Milestone 2 (Collectors), alongside the scope parser.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

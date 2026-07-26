@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Database models package."""
 
 from backend.app.models.company import CompanyIntelligence
@@ -18,3 +19,11 @@ __all__ = [
     "Ranking",
     "Scope",
 ]
+=======
+"""SQLAlchemy ORM models (Program, Company, Scope, Ranking).
+
+Empty in Milestone 1. Models are introduced incrementally alongside
+the feature that first needs them, starting with Program + Scope in
+Milestone 2.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

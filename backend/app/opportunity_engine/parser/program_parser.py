@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Program parser module."""
 
 from typing import Any, Dict
@@ -26,3 +27,9 @@ class ProgramParser:
                 "requires_human_review": True,
             }),
         }
+=======
+"""Normalizes raw collector output into the internal program schema.
+
+Not yet implemented — lands in Milestone 2 (Collectors).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

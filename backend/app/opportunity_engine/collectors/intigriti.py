@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Intigriti program collector."""
 
 from typing import Any, Dict, List
@@ -57,3 +58,9 @@ class IntigritiCollector(Collector):
             "company": raw_data.get("company", {}),
             "automation_policy": raw_data.get("automation_policy", {"tier": "C", "allowed_testing": "Manual only", "requires_human_review": True}),
         }
+=======
+"""Intigriti collector.
+
+Not yet implemented — lands in a later milestone, once HackerOne proves out the collector pattern.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

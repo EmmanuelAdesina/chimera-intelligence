@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """FastAPI application factory and lifecycle management."""
 
 from collections.abc import AsyncIterator
@@ -62,6 +63,72 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return FileResponse(str(frontend_dir / "index.html"))
 
     return app
+=======
+"""FastAPI application entrypoint.
+
+Run locally with:
+    uvicorn app.main:app --reload
+
+In production this is served by uvicorn behind the process manager
+configured in the Dockerfile.
+"""
+
+from __future__ import annotations
+
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+from app.api.routes import api_router
+from app.config import get_settings
+from app.utils.logger import configure_logging, get_logger
+
+configure_logging()
+logger = get_logger(__name__)
+settings = get_settings()
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None, None]:
+    """Application lifespan: startup and shutdown hooks.
+
+    Milestone 5 adds scheduler start/stop here once background workers
+    exist. Nothing to start beyond logging for Milestone 1 — the DB
+    engine's connection pool is created lazily on first use.
+    """
+    logger.info(
+        "chimera_startup",
+        environment=settings.environment,
+        version=settings.app_version,
+    )
+    yield
+    logger.info("chimera_shutdown")
+
+
+def create_app() -> FastAPI:
+    """Application factory.
+
+    A factory (rather than a bare module-level `app`) keeps the app
+    importable and configurable from tests without side effects at
+    import time beyond logging/settings setup.
+    """
+    application = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        description=(
+            "Chimera V1 — Opportunity Intelligence Engine. "
+            "Collects, normalizes, monitors, and ranks authorized bug "
+            "bounty programs. Performs no security testing."
+        ),
+        lifespan=lifespan,
+        debug=settings.debug,
+    )
+
+    application.include_router(api_router, prefix=settings.api_prefix)
+
+    return application
+>>>>>>> 7eee1ec (feat: updated all codebase)
 
 
 app = create_app()

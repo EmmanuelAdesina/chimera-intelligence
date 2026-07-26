@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Collector background worker."""
 
 import asyncio
@@ -40,3 +41,9 @@ class CollectorWorker:
                 logger.error("collector_failed", platform=collector.platform_name, error=str(e))
 
         return collected_programs
+=======
+"""Background worker that runs scheduled collector sweeps.
+
+Not yet implemented — lands in Milestone 5 (Automation), together with Celery + APScheduler wiring.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

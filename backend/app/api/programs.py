@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Program API endpoints."""
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -158,3 +159,9 @@ async def get_program_detail(
             "factors": prog.ranking.factors if prog.ranking else {},
         } if prog.ranking else None,
     }
+=======
+"""Program CRUD endpoints.
+
+Not yet implemented — lands in Milestone 2 (Collectors), alongside the Program model and collector-driven storage.
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

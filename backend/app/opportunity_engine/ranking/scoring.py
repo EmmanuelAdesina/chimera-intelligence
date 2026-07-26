@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Opportunity Scoring engine."""
 
 from typing import Any, Dict, List
@@ -53,3 +54,9 @@ class OpportunityScorer:
             "reason": unique_reasons,
             "factors": factors_breakdown,
         }
+=======
+"""Opportunity scoring algorithm — combines factors into a score, reasoning, and priority.
+
+Not yet implemented — lands in Milestone 4 (Leverage).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Notification worker for Telegram and multi-channel alerts."""
 
 from typing import Any, Dict
@@ -46,3 +47,9 @@ class NotificationWorker:
             logger.info(f"{channel}_alert_dispatched", message=msg)
             return True
         return False
+=======
+"""Background worker that sends alerts (Telegram first).
+
+Not yet implemented — lands in Milestone 5 (Automation).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)

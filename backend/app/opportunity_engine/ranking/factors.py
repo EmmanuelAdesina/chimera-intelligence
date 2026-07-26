@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """Ranking factors computation."""
 
 from typing import Any, Dict, List, Tuple
@@ -83,3 +84,9 @@ class RankingFactors:
             deduction += 5.0
             reasons.append("Moderate testing restrictions")
         return deduction, reasons
+=======
+"""Individual scoring factors (reward, scope size, activity, tech diversity, competition, ...).
+
+Not yet implemented — lands in Milestone 4 (Leverage).
+"""
+>>>>>>> 7eee1ec (feat: updated all codebase)
