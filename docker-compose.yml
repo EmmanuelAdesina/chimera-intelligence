@@ -1,0 +1,133 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: chimera-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chimera}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chimera}
+      POSTGRES_DB: ${POSTGRES_DB:-chimera}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chimera} -d ${POSTGRES_DB:-chimera}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chimera-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: chimera-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - chimera-network
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: api
+    container_name: chimera-api
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - DEBUG=${DEBUG:-true}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-must-be-32-chars-long!!}
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-chimera}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-chimera}
+      - POSTGRES_DB=${POSTGRES_DB:-chimera}
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - PERSISTENCE_PROVIDER=sqlalchemy
+      - CACHE_PROVIDER=redis
+      - EVENT_BUS_PROVIDER=local
+      - NOTIFIER_PROVIDER=telegram
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app/backend
+    networks:
+      - chimera-network
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: worker
+    container_name: chimera-worker
+    environment:
+      - ENVIRONMENT=${ENVIRONMENT:-development}
+      - DEBUG=${DEBUG:-true}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-must-be-32-chars-long!!}
+      - POSTGRES_HOST=db
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=${POSTGRES_USER:-chimera}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-chimera}
+      - POSTGRES_DB=${POSTGRES_DB:-chimera}
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - PERSISTENCE_PROVIDER=sqlalchemy
+      - CACHE_PROVIDER=redis
+      - EVENT_BUS_PROVIDER=local
+      - NOTIFIER_PROVIDER=telegram
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app/backend
+    networks:
+      - chimera-network
+    command: celery -A app.workers.celery_app worker -l ${LOG_LEVEL:-info} -Q default,collectors,ranking,notifications
+
+  flower:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: worker
+    container_name: chimera-flower
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    depends_on:
+      - redis
+      - worker
+    ports:
+      - "5555:5555"
+    networks:
+      - chimera-network
+    command: celery -A app.workers.celery_app flower --port=5555
+    profiles:
+      - monitoring
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  chimera-network:
+    driver: bridge
