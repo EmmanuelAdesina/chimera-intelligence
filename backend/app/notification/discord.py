@@ -3,8 +3,8 @@
 from typing import Any
 
 from app.notification.interface import Notifier
-from app.platform.contracts.models import NotificationMessage
-from app.platform.logging.structlog_config import get_logger
+from app.domain.entities import NotificationMessage
+from app.infrastructure.logging.structlog_config import get_logger
 
 logger = get_logger(__name__)
 

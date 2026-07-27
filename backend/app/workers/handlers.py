@@ -6,7 +6,7 @@ Each handler is a closure capturing the container.
 
 from typing import Any
 
-from app.platform.contracts.events import (
+from app.domain.events import (
     ChangeDetectedEvent,
     Event,
     HighOpportunityDetectedEvent,
@@ -15,8 +15,8 @@ from app.platform.contracts.events import (
     RankingCalculatedEvent,
     ScopeNormalizedEvent,
 )
-from app.platform.contracts.models import NotificationMessage, ScopeAsset
-from app.platform.logging.structlog_config import get_logger
+from app.domain.entities import NotificationMessage, ScopeAsset
+from app.infrastructure.logging.structlog_config import get_logger
 
 logger = get_logger(__name__)
 
@@ -69,7 +69,7 @@ def on_change_detected(container: Any):
     async def handler(event: Event) -> None:
         if not isinstance(event, ChangeDetectedEvent):
             return
-        await container.memory.record_change(event)
+        await container.history.record_change(event)
         logger.info("handler.change_detected", program_id=event.program_id, change_type=event.change_type)
     return handler
 

@@ -1,8 +1,8 @@
 """Default change detector."""
 
-from app.platform.contracts.events import ChangeDetectedEvent
-from app.platform.contracts.models import ScopeAsset
-from app.platform.logging.structlog_config import get_logger
+from app.domain.events import ChangeDetectedEvent
+from app.domain.entities import ScopeAsset
+from app.infrastructure.logging.structlog_config import get_logger
 from app.opportunity.monitoring.interface import ChangeDetector
 
 logger = get_logger(__name__)

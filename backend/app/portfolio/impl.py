@@ -1,8 +1,8 @@
 """Default portfolio manager."""
 
-from app.platform.contracts.models import PortfolioEntry
-from app.platform.logging.structlog_config import get_logger
-from app.platform.persistence.interface import Persistence
+from app.domain.entities import PortfolioEntry
+from app.infrastructure.logging.structlog_config import get_logger
+from app.infrastructure.persistence.interface import Persistence
 from app.portfolio.interface import PortfolioManager
 
 logger = get_logger(__name__)

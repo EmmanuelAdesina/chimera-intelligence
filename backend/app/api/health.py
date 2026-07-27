@@ -10,7 +10,7 @@ from fastapi import APIRouter, Depends, Request, status
 from pydantic import BaseModel, Field
 
 from app.api.dependencies import get_container
-from app.platform.container import Container
+from app.kernel.container import Container
 
 router = APIRouter(tags=["health"])
 

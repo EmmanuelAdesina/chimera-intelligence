@@ -6,7 +6,7 @@ Principle 2: Hot-swappable notification channels.
 from typing import Type
 
 from app.notification.interface import Notifier
-from app.platform.logging.structlog_config import get_logger
+from app.infrastructure.logging.structlog_config import get_logger
 
 logger = get_logger(__name__)
 

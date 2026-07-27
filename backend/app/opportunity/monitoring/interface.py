@@ -2,8 +2,8 @@
 
 from typing import Protocol
 
-from app.platform.contracts.events import ChangeDetectedEvent
-from app.platform.contracts.models import ScopeAsset
+from app.domain.events import ChangeDetectedEvent
+from app.domain.entities import ScopeAsset
 
 
 class ChangeDetector(Protocol):

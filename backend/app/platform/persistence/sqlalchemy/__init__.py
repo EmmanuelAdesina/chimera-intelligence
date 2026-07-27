@@ -1,4 +1,2 @@
-"""SQLAlchemy persistence."""
-from app.platform.persistence.sqlalchemy.repository import SQLAlchemyPersistence
-from app.platform.persistence.sqlalchemy.base import Base
-__all__ = ["SQLAlchemyPersistence", "Base"]
+"""Deprecated compatibility import."""
+from app.infrastructure.persistence.sqlalchemy.__init__ import *  # noqa: F403

@@ -7,7 +7,7 @@ Each factor is a small, focused function.
 from datetime import datetime, timezone
 from typing import Any
 
-from app.platform.contracts.models import ScopeAsset
+from app.domain.entities import ScopeAsset
 
 
 def reward_potential(reward_max: float | None, reward_min: float | None) -> tuple[float, str | None]:

@@ -1,4 +1,4 @@
-"""Memory domain."""
-from app.memory.interface import Memory
-from app.memory.impl import PersistenceBackedMemory
-__all__ = ["Memory", "PersistenceBackedMemory"]
+"""Deprecated compatibility namespace. Use app.history."""
+from app.history import History, PersistenceBackedHistory
+Memory = History
+PersistenceBackedMemory = PersistenceBackedHistory

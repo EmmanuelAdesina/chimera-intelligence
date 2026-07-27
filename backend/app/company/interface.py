@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.platform.contracts.models import Company, Program
+from app.domain.entities import Company, Program
 
 
 class CompanyIntelligence(Protocol):

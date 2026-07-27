@@ -12,9 +12,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.router import api_router
-from app.platform.config.pydantic_config import get_config
-from app.platform.container import Container
-from app.platform.logging.structlog_config import configure_logging, get_logger
+from app.infrastructure.config.pydantic_config import get_config
+from app.kernel.container import Container
+from app.infrastructure.logging.structlog_config import configure_logging, get_logger
 
 logger = get_logger(__name__)
 

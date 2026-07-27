@@ -2,8 +2,8 @@
 
 from typing import Any
 
-from app.platform.contracts.models import Program
-from app.platform.logging.structlog_config import get_logger
+from app.domain.entities import Program
+from app.infrastructure.logging.structlog_config import get_logger
 
 logger = get_logger(__name__)
 

@@ -6,6 +6,18 @@ Built according to the Chimera Engineering Constitution.
 
 Domain-driven, event-driven, plugin-based platform.
 
+```text
+backend/app/
+├── kernel/            # Stateless module/DI/lifecycle/capability orchestration
+├── infrastructure/    # Technical adapters only (SQLAlchemy, Redis, events, logging)
+├── domain/entities/   # One entity or value object per file
+├── application/       # Horizontally split commands, queries, and handlers
+├── company/           # Company domain and its public contracts
+├── opportunity/       # Opportunity domain and its public contracts
+├── history/           # Immutable facts observed over time
+├── knowledge/         # Evidence → knowledge → insights → recommendations
+├── capabilities/      # Persisted feature activation state
+└── api/               # Thin FastAPI delivery adapter
 ```
 chimera/
 ├── platform/          # Infrastructure (config, events, persistence, cache, logging)
@@ -53,3 +65,10 @@ pytest backend/tests/ -v
 16. Drop-in Features
 17. Backwards Compatible
 18. Platform, Not Application
+
+
+## Architecture enforcement
+
+`python scripts/validate_architecture.py` runs in CI. It rejects prohibited dependency directions and Python modules over 500 lines. The kernel has no dependency on `capabilities`; it exposes an in-memory copy-on-write `CapabilityRegistry`, while the capabilities domain supplies event-driven snapshots. Runtime capability checks are O(1) and do not call a database.
+
+Legacy `app.platform` and `app.memory` imports are temporary compatibility shims only. New code must use `infrastructure`, `kernel`, and `history`.

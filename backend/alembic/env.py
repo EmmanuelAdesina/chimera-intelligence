@@ -8,8 +8,8 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-from app.platform.config.pydantic_config import get_config
-from app.platform.persistence.sqlalchemy.base import Base
+from app.infrastructure.config.pydantic_config import get_config
+from app.infrastructure.persistence.sqlalchemy.base import Base
 
 config = context.config
 settings = get_config()

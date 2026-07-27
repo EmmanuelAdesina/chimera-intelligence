@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.platform.contracts.models import PortfolioEntry
+from app.domain.entities import PortfolioEntry
 
 
 class PortfolioManager(Protocol):

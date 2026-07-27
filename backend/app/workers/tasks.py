@@ -3,10 +3,10 @@
 Thin wrappers around domain operations.
 """
 
-from app.platform.config.pydantic_config import get_config
-from app.platform.logging.structlog_config import get_logger
+from app.infrastructure.config.pydantic_config import get_config
+from app.infrastructure.logging.structlog_config import get_logger
 from app.workers.celery_app import celery_app
-from app.workers.handlers import Container
+from app.kernel.container import Container
 
 logger = get_logger(__name__)
 
@@ -24,7 +24,7 @@ def run_collection(self) -> dict:
                 collector = container.collectors.build(name)
                 programs = await collector.collect()
                 for prog in programs:
-                    from app.platform.contracts.events import ProgramCollectedEvent
+                    from app.domain.events import ProgramCollectedEvent
                     await container.event_bus.publish(ProgramCollectedEvent(program=prog))
             return {"status": "success", "collectors": container.collectors.list_collectors()}
         finally:

@@ -6,8 +6,8 @@ V1: Returns high-quality mock data for continuous operation.
 
 from typing import Any
 
-from app.platform.contracts.models import Program, ScopeAsset
-from app.platform.logging.structlog_config import get_logger
+from app.domain.entities import Program, ScopeAsset
+from app.infrastructure.logging.structlog_config import get_logger
 from app.opportunity.collectors.interface import Collector
 
 logger = get_logger(__name__)
