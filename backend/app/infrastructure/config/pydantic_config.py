@@ -50,6 +50,7 @@ class PydanticConfig(BaseSettings):
 
     persistence_provider: str = "sqlalchemy"
     cache_provider: str = "redis"
+    knowledge_provider: str = "sqlalchemy"
     event_bus_provider: str = "local"
     notifier_provider: str = "telegram"
 

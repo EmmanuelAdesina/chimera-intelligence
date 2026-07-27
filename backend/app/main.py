@@ -26,6 +26,7 @@ async def lifespan(app: FastAPI):
 
     container = Container(config)
     app.state.container = container
+    await container.startup()
 
     yield
 

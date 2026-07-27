@@ -24,6 +24,7 @@ def run_collection(self) -> dict:
 
     async def _run() -> dict:
         container = _build_container()
+        await container.startup()
         try:
             return await collect_programs(
                 collectors=container.collectors,
