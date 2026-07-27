@@ -1,0 +1,7 @@
+# Architecture validation rules. See scripts/validate_architecture.py.
+
+# Reject any source file longer than this (prevents god files).
+max_file_lines = 500
+
+# Layer dependency direction is enforced in code (FORBIDDEN map). Edit the
+# script's FORBIDDEN table to relax/tighten which layers may import which.

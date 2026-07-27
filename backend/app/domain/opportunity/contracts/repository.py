@@ -1,0 +1,36 @@
+"""Opportunity persistence ports.
+
+The domain declares WHAT must be persisted; the SQLAlchemy adapters in
+`infrastructure/persistence/sqlalchemy/repositories/` declare HOW.
+"""
+
+from typing import Protocol, runtime_checkable
+
+from app.domain.opportunity.entities.program import Program
+from app.domain.opportunity.entities.scope_asset import ScopeAsset
+from app.domain.opportunity.value_objects.ranking_result import RankingResult
+
+
+@runtime_checkable
+class ProgramRepository(Protocol):
+    async def save_program(self, program: Program) -> Program: ...
+    async def get_program(self, program_id: int) -> Program | None: ...
+    async def get_program_by_name_platform(self, name: str, platform: str) -> Program | None: ...
+    async def list_programs(
+        self, platform: str | None = None, status: str | None = None, limit: int = 100, offset: int = 0
+    ) -> list[Program]: ...
+    async def count_programs(self) -> int: ...
+
+
+@runtime_checkable
+class ScopeRepository(Protocol):
+    async def save_scope(self, scope: ScopeAsset) -> ScopeAsset: ...
+    async def list_scopes_for_program(self, program_id: int) -> list[ScopeAsset]: ...
+    async def count_scopes(self) -> int: ...
+
+
+@runtime_checkable
+class RankingRepository(Protocol):
+    async def save_ranking(self, ranking: RankingResult) -> RankingResult: ...
+    async def get_ranking_for_program(self, program_id: int) -> RankingResult | None: ...
+    async def list_top_rankings(self, limit: int = 10) -> list[RankingResult]: ...

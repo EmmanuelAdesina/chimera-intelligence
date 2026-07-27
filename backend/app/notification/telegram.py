@@ -1,18 +1,17 @@
-"""Telegram notifier implementation."""
+"""Telegram notifier adapter."""
 
 from typing import Any
 
 import httpx
 
-from app.notification.interface import Notifier
-from app.platform.contracts.models import NotificationMessage
-from app.platform.logging.structlog_config import get_logger
+from app.contracts.notification import Notifier, NotificationMessage
+from app.infrastructure.logging import get_logger
 
 logger = get_logger(__name__)
 
 
-class TelegramNotifier:
-    """Sends alerts via Telegram Bot API."""
+class TelegramNotifier(Notifier):
+    """Sends alerts via the Telegram Bot API."""
 
     channel_name = "telegram"
 
@@ -27,11 +26,7 @@ class TelegramNotifier:
             return False
 
         url = f"https://api.telegram.org/bot{self._token}/sendMessage"
-        payload = {
-            "chat_id": self._chat_id,
-            "text": message.body,
-            "parse_mode": "Markdown",
-        }
+        payload = {"chat_id": self._chat_id, "text": message.body, "parse_mode": "Markdown"}
 
         try:
             async with httpx.AsyncClient(timeout=10.0) as client:

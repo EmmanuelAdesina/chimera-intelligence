@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from app.api.dependencies import get_container
-from app.platform.container import Container
-from app.platform.contracts.models import PortfolioEntry
+from app.domain.portfolio.entities.portfolio_entry import PortfolioEntry
+from app.kernel.container import Container
 
 router = APIRouter(prefix="/portfolio", tags=["portfolio"])
 

@@ -1,11 +1,8 @@
-"""FastAPI dependency injection.
-
-Principle 3: No cross dependencies. Container injected via FastAPI Depends.
-"""
+"""FastAPI dependency injection. Container injected via app state."""
 
 from fastapi import Request
 
-from app.platform.container import Container
+from app.kernel.container import Container
 
 
 def get_container(request: Request) -> Container:

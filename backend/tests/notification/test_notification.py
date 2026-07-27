@@ -1,24 +1,20 @@
-"""Tests for notification system."""
+"""Tests for the notification plugin family."""
 
 import pytest
 
+from app.contracts.notification import NotificationMessage
 from app.notification import default_registry
-from app.platform.contracts.models import NotificationMessage
 
 
 @pytest.mark.asyncio
 async def test_telegram_not_configured() -> None:
-    registry = default_registry()
-    notifier = registry.build("telegram")
+    notifier = default_registry().build("telegram")
     msg = NotificationMessage(channel="telegram", title="Test", body="Hello")
-    result = await notifier.send(msg)
-    assert result is False  # No token configured
+    assert await notifier.send(msg) is False  # no token configured
 
 
 @pytest.mark.asyncio
 async def test_discord_placeholder() -> None:
-    registry = default_registry()
-    notifier = registry.build("discord")
+    notifier = default_registry().build("discord")
     msg = NotificationMessage(channel="discord", title="Test", body="Hello")
-    result = await notifier.send(msg)
-    assert result is True  # Placeholder always returns True
+    assert await notifier.send(msg) is True  # placeholder always succeeds

@@ -1,14 +1,20 @@
-"""Celery tasks.
+"""Celery tasks — thin wrappers around application commands/queries.
 
-Thin wrappers around domain operations.
+Workers build their own container (composition root) per task, run a command,
+and tear down. No business logic lives here.
 """
 
-from app.platform.config.pydantic_config import get_config
-from app.platform.logging.structlog_config import get_logger
-from app.workers.celery_app import celery_app
-from app.workers.handlers import Container
+from app.application.commands import collect_programs
+from app.infrastructure.config.pydantic_config import get_config
+from app.infrastructure.logging import get_logger
+from app.infrastructure.messaging.celery_app import celery_app
+from app.kernel.container import Container
 
 logger = get_logger(__name__)
+
+
+def _build_container() -> Container:
+    return Container(get_config())
 
 
 @celery_app.task(bind=True, max_retries=3, default_retry_delay=60)
@@ -16,17 +22,13 @@ def run_collection(self) -> dict:
     """Trigger collection across all registered collectors."""
     import asyncio
 
-    async def _run():
-        config = get_config()
-        container = Container(config)
+    async def _run() -> dict:
+        container = _build_container()
         try:
-            for name in container.collectors.list_collectors():
-                collector = container.collectors.build(name)
-                programs = await collector.collect()
-                for prog in programs:
-                    from app.platform.contracts.events import ProgramCollectedEvent
-                    await container.event_bus.publish(ProgramCollectedEvent(program=prog))
-            return {"status": "success", "collectors": container.collectors.list_collectors()}
+            return await collect_programs(
+                collectors=container.collectors,
+                event_bus=container.event_bus,
+            )
         finally:
             await container.close()
 

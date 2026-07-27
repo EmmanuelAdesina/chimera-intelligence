@@ -1,7 +1,6 @@
 """FastAPI application factory.
 
-Principle 18: Build a platform, not an application.
-The API is a thin delivery layer over the domain platform.
+The API is a thin delivery layer over the kernel + application + domain layers.
 """
 
 from contextlib import asynccontextmanager
@@ -12,9 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.router import api_router
-from app.platform.config.pydantic_config import get_config
-from app.platform.container import Container
-from app.platform.logging.structlog_config import configure_logging, get_logger
+from app.infrastructure.config.pydantic_config import get_config
+from app.infrastructure.logging import configure_logging, get_logger
+from app.kernel.container import Container
 
 logger = get_logger(__name__)
 
@@ -57,16 +56,26 @@ def create_app() -> FastAPI:
     @app.middleware("http")
     async def logging_middleware(request: Request, call_next: Any) -> Any:
         import time
+
         start = time.perf_counter()
         response = await call_next(request)
         latency = (time.perf_counter() - start) * 1000
-        logger.info("http.request", method=request.method, path=request.url.path, status=response.status_code, latency_ms=round(latency, 2))
+        logger.info(
+            "http.request",
+            method=request.method,
+            path=request.url.path,
+            status=response.status_code,
+            latency_ms=round(latency, 2),
+        )
         return response
 
     @app.exception_handler(Exception)
     async def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
         logger.error("http.error", path=request.url.path, error=str(exc), exc_info=True)
-        return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"detail": "Internal server error"})
+        return JSONResponse(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            content={"detail": "Internal server error"},
+        )
 
     app.include_router(api_router)
 

@@ -1,16 +1,15 @@
-"""Discord notifier stub."""
+"""Discord notifier stub adapter."""
 
 from typing import Any
 
-from app.notification.interface import Notifier
-from app.platform.contracts.models import NotificationMessage
-from app.platform.logging.structlog_config import get_logger
+from app.contracts.notification import Notifier, NotificationMessage
+from app.infrastructure.logging import get_logger
 
 logger = get_logger(__name__)
 
 
-class DiscordNotifier:
-    """Placeholder for Discord webhook integration."""
+class DiscordNotifier(Notifier):
+    """Placeholder for a Discord webhook integration."""
 
     channel_name = "discord"
 

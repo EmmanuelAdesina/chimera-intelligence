@@ -4,9 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 
 from app.api.dependencies import get_container
-from app.platform.container import Container
-from app.platform.contracts.models import Program
-from app.platform.logging.structlog_config import get_logger
+from app.application.commands import collect_programs
+from app.application.queries import get_program
+from app.domain.opportunity.entities.program import Program
+from app.kernel.container import Container
+from app.infrastructure.logging import get_logger
 
 logger = get_logger(__name__)
 router = APIRouter(prefix="/programs", tags=["programs"])
@@ -25,27 +27,27 @@ async def list_programs(
     offset: int = 0,
     container: Container = Depends(get_container),
 ) -> ProgramListResponse:
-    programs = await container.persistence.list_programs(platform, status, limit, offset)
+    programs = await container.program_repo.list_programs(platform, status, limit, offset)
     return ProgramListResponse(programs=programs, count=len(programs))
 
 
 @router.post("/collect")
 async def trigger_collection(container: Container = Depends(get_container)) -> dict:
-    """Trigger a collection cycle via event bus."""
-    from app.platform.contracts.events import ProgramCollectedEvent
-
-    for name in container.collectors.list_collectors():
-        collector = container.collectors.build(name)
-        programs = await collector.collect()
-        for prog in programs:
-            await container.event_bus.publish(ProgramCollectedEvent(program=prog))
-
-    return {"status": "success", "message": "Collection cycle triggered"}
+    """Trigger a collection cycle (publishes program.collected events)."""
+    result = await collect_programs(
+        collectors=container.collectors,
+        event_bus=container.event_bus,
+    )
+    return result
 
 
 @router.get("/{program_id}")
-async def get_program(program_id: int, container: Container = Depends(get_container)) -> Program:
-    prog = await container.persistence.get_program(program_id)
-    if not prog:
+async def get_program_endpoint(program_id: int, container: Container = Depends(get_container)) -> dict:
+    result = await get_program(
+        program_repo=container.program_repo,
+        ranking_repo=container.ranking_repo,
+        program_id=program_id,
+    )
+    if result["program"] is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Program not found")
-    return prog
+    return result
