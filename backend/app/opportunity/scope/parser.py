@@ -1,7 +1,7 @@
 """Default scope parser implementation."""
 
-from app.platform.contracts.models import ScopeAsset
-from app.platform.logging.structlog_config import get_logger
+from app.domain.entities import ScopeAsset
+from app.infrastructure.logging.structlog_config import get_logger
 from app.opportunity.scope.interface import ScopeParser
 
 logger = get_logger(__name__)

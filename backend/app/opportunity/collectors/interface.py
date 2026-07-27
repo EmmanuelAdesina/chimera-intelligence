@@ -5,7 +5,7 @@ Principle 2: Plugin architecture. Every collector is replaceable.
 
 from typing import Any, Protocol
 
-from app.platform.contracts.models import Program
+from app.domain.entities import Program
 
 
 class Collector(Protocol):

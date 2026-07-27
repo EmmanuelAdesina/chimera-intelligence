@@ -3,9 +3,9 @@
 Composes individual factor calculators into a single score.
 """
 
-from app.platform.contracts.models import Program, RankingResult, ScopeAsset
-from app.platform.logging.structlog_config import get_logger
-from app.opportunity.ranking import factors
+from app.domain.entities import Program, RankingResult, ScopeAsset
+from app.infrastructure.logging.structlog_config import get_logger
+import app.opportunity.ranking.factors as factors
 from app.opportunity.ranking.interface import Ranker
 
 logger = get_logger(__name__)

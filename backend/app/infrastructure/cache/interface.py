@@ -1,0 +1,16 @@
+"""Cache interface.
+
+Principle 2: Replaceable storage backend.
+"""
+
+from typing import Protocol
+
+
+class Cache(Protocol):
+    """Stable contract for caching."""
+
+    async def get(self, key: str) -> str | None: ...
+    async def set(self, key: str, value: str, ttl: int = 0) -> None: ...
+    async def delete(self, key: str) -> None: ...
+    async def ping(self) -> bool: ...
+    async def close(self) -> None: ...

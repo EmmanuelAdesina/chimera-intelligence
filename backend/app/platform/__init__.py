@@ -1,4 +1,1 @@
-"""Platform infrastructure layer.
-
-Provides cross-cutting concerns: config, contracts, events, persistence, cache, logging.
-"""
+"""Deprecated compatibility namespace. New code must use ``app.infrastructure`` or ``app.kernel``."""

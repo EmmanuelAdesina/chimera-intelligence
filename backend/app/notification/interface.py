@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.platform.contracts.models import NotificationMessage
+from app.domain.entities import NotificationMessage
 
 
 class Notifier(Protocol):

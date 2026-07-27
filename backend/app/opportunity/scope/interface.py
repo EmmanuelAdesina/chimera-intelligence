@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.platform.contracts.models import ScopeAsset
+from app.domain.entities import ScopeAsset
 
 
 class ScopeParser(Protocol):

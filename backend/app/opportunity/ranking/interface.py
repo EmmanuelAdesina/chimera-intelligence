@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from app.platform.contracts.models import Program, RankingResult, ScopeAsset
+from app.domain.entities import Program, RankingResult, ScopeAsset
 
 
 class Ranker(Protocol):

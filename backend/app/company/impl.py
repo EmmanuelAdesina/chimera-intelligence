@@ -1,7 +1,7 @@
 """Default company intelligence implementation."""
 
-from app.platform.contracts.models import Company, Program
-from app.platform.logging.structlog_config import get_logger
+from app.domain.entities import Company, Program
+from app.infrastructure.logging.structlog_config import get_logger
 from app.company.interface import CompanyIntelligence
 
 logger = get_logger(__name__)

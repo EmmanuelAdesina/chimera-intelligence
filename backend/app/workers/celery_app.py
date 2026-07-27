@@ -5,8 +5,8 @@ Principle 14: Design for distributed execution.
 
 from celery import Celery
 
-from app.platform.config.pydantic_config import get_config
-from app.platform.logging.structlog_config import get_logger
+from app.infrastructure.config.pydantic_config import get_config
+from app.infrastructure.logging.structlog_config import get_logger
 
 config = get_config()
 logger = get_logger(__name__)
