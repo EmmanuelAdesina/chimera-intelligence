@@ -113,6 +113,10 @@ class Container:
         provider = self.config.event_bus_provider
         if provider == "local":
             return LocalEventBus()
+        if provider == "redis":
+            from app.infrastructure.events import RedisEventBus
+
+            return RedisEventBus(self.config)
         raise ValueError(f"Unknown event bus provider: {provider}")
 
     def _build_cache(self):
