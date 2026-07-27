@@ -44,6 +44,8 @@ from app.infrastructure.persistence.sqlalchemy.repositories import (
 from app.infrastructure.persistence.sqlalchemy.session import SQLAlchemySessionProvider
 from app.kernel.capability.interface import CapabilityRegistry
 from app.kernel.dispatcher import Dispatcher
+from app.kernel.registry import DefaultModuleRegistry
+from app.kernel.registry.plugin_loader import install_discovered
 from app.notification import default_registry as default_notifier_registry
 
 logger = get_logger(__name__)
@@ -54,6 +56,15 @@ class Container:
 
     def __init__(self, config: Config) -> None:
         self.config = config
+
+        # --- module registry: discovers drop-in plugins via entry points ---
+        # Built-in features are wired below; external packages register through
+        # the `chimera.plugins` entry-point group and are discovered here, so
+        # adding a feature = "drop package, register, restart".
+        self.registry = DefaultModuleRegistry()
+        installed = install_discovered(self.registry)
+        if installed:
+            logger.info("container.plugins_loaded", plugins=installed)
 
         # --- infrastructure ---
         self.event_bus: EventBus = self._build_event_bus()
